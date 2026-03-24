@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Manrope:wght@200..800&display=swap');
+
+@theme {
+  --font-serif: "Noto Serif", serif;
+  --font-sans: "Manrope", sans-serif;
+  
+  --color-primary: #1A2F23; /* Deep Forest Green */
+  --color-secondary: #D4C5B9; /* Warm Sand/Beige */
+  --color-accent: #8C7A6B; /* Earthy Brown */
+  --color-surface: #F9F7F4; /* Off-white */
+  --color-ink: #141414; /* Near Black */
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.glass-card {
+  @apply bg-white/10 backdrop-blur-md border border-white/20;
+}
+
+.section-label {
+  @apply text-[10px] uppercase tracking-[0.2em] font-bold text-accent mb-4 block;
+}
+
+/* Custom scrollbar for materiality section */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

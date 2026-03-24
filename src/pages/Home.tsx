@@ -2,92 +2,82 @@ import React from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, MousePointer2 } from 'lucide-react';
 import { Page } from '../types';
+import { ExplodedView } from '../components/ExplodedView';
 
 interface HomeProps {
   onPageChange: (page: Page) => void;
 }
 
 export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
-  const { scrollY } = useScroll();
-  
-  // Parallax effects for the hero
-  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-  const y2 = useTransform(scrollY, [0, 500], [0, -100]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const scale = useTransform(scrollY, [0, 500], [1, 1.1]);
+  const { scrollYProgress } = useScroll();
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
+  const contentY = useTransform(scrollYProgress, [0, 0.15], [0, -50]);
 
   return (
     <div className="relative">
-      {/* Full-screen Hero Section */}
-      <section className="relative h-screen w-full overflow-hidden bg-primary">
-        {/* Background Image Layer with Motion */}
-        <motion.div 
-          style={{ y: y1, scale }}
-          className="absolute inset-0 z-0"
-        >
-          <img 
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=2400" 
-            alt="Luxury Living Room" 
-            className="h-full w-full object-cover brightness-75"
-            referrerPolicy="no-referrer"
-          />
-        </motion.div>
-
-        {/* Overlay Gradient */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/40 via-transparent to-primary/20" />
-
-        {/* Content Layer */}
-        <div className="relative z-20 flex h-full flex-col items-center justify-center px-6 text-center text-surface">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            style={{ opacity }}
-            className="max-w-5xl"
+      {/* 
+        High-End Exploded View Animation 
+        Serving as the primary home entry point.
+      */}
+      <div className="relative h-[300vh]">
+        <div className="absolute inset-0">
+          <ExplodedView />
+        </div>
+        
+        {/* Overlaid Home Content - Sticky to Viewport */}
+        <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center px-6 text-center pointer-events-none z-20">
+          <motion.div 
+            style={{ opacity: contentOpacity, y: contentY }}
+            className="max-w-5xl pointer-events-auto"
           >
-            <span className="mb-6 block text-[10px] font-bold uppercase tracking-[0.6em] text-secondary">
+            <motion.span 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="mb-6 block text-[10px] font-bold uppercase tracking-[0.6em] text-white/80"
+            >
               Architecture & Interior Design
-            </span>
-            <h1 className="mb-8 font-serif text-6xl leading-[1.1] md:text-8xl lg:text-9xl">
-              Spaces that <br /> 
+            </motion.span>
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="mb-8 font-serif text-6xl leading-[1.1] md:text-8xl lg:text-9xl text-white"
+            >
+              Spaces that <br />
               <span className="italic">Breathe.</span>
-            </h1>
-            <p className="mx-auto mb-12 max-w-2xl font-serif text-lg text-surface/70 md:text-xl">
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="mx-auto mb-12 max-w-2xl font-serif text-lg text-white/80 md:text-xl"
+            >
               Experience the harmony of living architecture where every grain of wood and beam of light is intentional.
-            </p>
-            
-            <div className="flex flex-col items-center justify-center gap-6 sm:flex-row">
-              <button 
+            </motion.p>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="flex flex-col items-center justify-center gap-6 sm:flex-row"
+            >
+              <button
                 onClick={() => onPageChange('portfolio')}
-                className="group flex items-center gap-3 rounded-full bg-secondary px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] text-primary transition-all hover:bg-surface"
+                className="group flex items-center gap-3 rounded-full bg-white text-ink px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] transition-all hover:bg-surface"
               >
                 Explore Portfolio <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
               </button>
-              <button 
+              <button
                 onClick={() => onPageChange('services')}
-                className="rounded-full border border-surface/30 bg-white/5 px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] text-surface backdrop-blur-md transition-all hover:bg-white/10"
+                className="rounded-full border border-white/30 bg-white/5 px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-all hover:bg-white/20"
               >
                 Our Services
               </button>
-            </div>
-          </motion.div>
-
-          {/* Scroll Indicator */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5, duration: 1 }}
-            className="absolute bottom-12 flex flex-col items-center gap-4 text-surface/40"
-          >
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em]">Scroll to Walkthrough</span>
-            <motion.div 
-              animate={{ y: [0, 10, 0] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-              className="h-12 w-[1px] bg-gradient-to-b from-surface/40 to-transparent"
-            />
+            </motion.div>
           </motion.div>
         </div>
-      </section>
+      </div>
 
       {/* Walkthrough Intro Section */}
       <section className="bg-surface py-32 px-6">
@@ -118,16 +108,16 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1 }}
               className="relative aspect-[4/5] overflow-hidden rounded-[3rem] shadow-2xl"
             >
-              <img 
-                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200" 
-                alt="Interior Detail" 
+              <img
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200"
+                alt="Interior Detail"
                 className="h-full w-full object-cover"
                 referrerPolicy="no-referrer"
               />
@@ -142,14 +132,14 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
         <div className="mx-auto max-w-7xl text-center">
           <span className="section-label text-secondary">Selected Works</span>
           <h2 className="mb-20 font-serif text-4xl md:text-6xl">Crafting the Extraordinary.</h2>
-          
+
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {[
               { title: 'The Obsidian Atrium', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800' },
               { title: 'Cedar & Silk Retreat', img: 'https://images.unsplash.com/photo-1616594111705-3f513b2e5072?auto=format&fit=crop&q=80&w=800' },
               { title: 'Azure Coast Villa', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800' }
             ].map((item, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -159,9 +149,9 @@ export const Home: React.FC<HomeProps> = ({ onPageChange }) => {
                 onClick={() => onPageChange('portfolio')}
               >
                 <div className="mb-6 aspect-[3/4] overflow-hidden rounded-2xl">
-                  <img 
-                    src={item.img} 
-                    alt={item.title} 
+                  <img
+                    src={item.img}
+                    alt={item.title}
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                     referrerPolicy="no-referrer"
                   />
